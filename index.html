@@ -134,6 +134,21 @@
       padding: 16px; font-size: 14px; line-height: 1.45; white-space: pre-line;
       max-height: 78%; overflow-y: auto;
     }
+
+    .reel-video-wrap {
+      position: relative; aspect-ratio: 9 / 16; background: #0e0f12; overflow: hidden;
+    }
+    .reel-video-wrap video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .reel-video-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      font-size: 11px; font-weight: 600; color: #fff;
+      background: rgba(10,12,16,0.62); backdrop-filter: blur(6px);
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .reel-note { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+
     .reel-meta { padding: 14px 16px; }
     .reel-meta details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; }
     .reel-meta details summary::after { content: "+"; font-size: 16px; color: var(--muted); }
@@ -271,7 +286,11 @@
     <div class="sec-head">
       <div>
         <h2>Текстовые Reels (почти без камеры)</h2>
-        <p class="sec-desc">Сильный текстовый хук поверх 5–7 секунд фонового видео (B-roll) + структурированная подпись и CTA. Без постановки света и заучивания текста.</p>
+        <p class="sec-desc">Живые примеры 7–9 сек. на обычный телефон + текстовый хук (без студии, света и сложного монтажа) и русскоязычные демо-форматы.</p>
+      </div>
+      <div class="tabs" style="margin:0;">
+        <button class="tab-btn active" data-rl="video">Реальные видео (3)</button>
+        <button class="tab-btn" data-rl="ru">RU · Демо-сценарии (2)</button>
       </div>
     </div>
     <div class="reels-grid" id="reelsGrid"></div>
@@ -405,25 +424,74 @@ document.getElementById('nextSlide').onclick = () => { curSlide++; renderCarouse
 slideFrame.onclick = () => { curSlide++; renderCarousel(); };
 renderCarousel();
 
+const REAL_VIDEO_REELS = [
+  {
+    src: 'assets/reels/video_1.mp4',
+    tag: 'Реальный Reels · 8 сек · Улица',
+    title: 'Полёт в 6 утра (виральный бытовой хук)',
+    note: 'Простой B-roll на телефон во время прогулки + сильный текстовый панчлайн. Снято за 10 секунд без студии и микрофона.'
+  },
+  {
+    src: 'assets/reels/video_2.mp4',
+    tag: 'Реальный Reels · 7 сек · Прогулка',
+    title: 'Сатира на бренды Amazon (высокий досмотр)',
+    note: 'Короткий луп на ходу: зритель перечитывает текст 2 раза, алгоритм засчитывает >100% удержания.'
+  },
+  {
+    src: 'assets/reels/video_3.mp4',
+    tag: 'Реальный Reels · 9 сек · Помещение',
+    title: 'Новый планер и цели (живой юмор)',
+    note: 'Нейтральный фон без постановки света — весь охват делает точное попадание текста в узнаваемую ситуацию.'
+  }
+];
+
 const reelsGrid = document.getElementById('reelsGrid');
-DATA.reels.forEach(r => {
-  const el = document.createElement('div');
-  el.className = 'reel-card';
-  el.innerHTML = `
-    <div class="reel-screen" style="background:${r.bg}">
-      <span class="reel-tag">${r.tag}</span>
-      <div class="reel-overlay"></div>
-    </div>
-    <div class="reel-meta">
-      <details>
-        <summary>Показать подпись и CTA</summary>
-        <div class="reel-cap"></div>
-      </details>
-    </div>`;
-  el.querySelector('.reel-overlay').textContent = r.overlay;
-  el.querySelector('.reel-cap').textContent = r.caption;
-  reelsGrid.appendChild(el);
+function renderReels(mode) {
+  reelsGrid.innerHTML = '';
+  if (mode === 'video') {
+    REAL_VIDEO_REELS.forEach(v => {
+      const el = document.createElement('div');
+      el.className = 'reel-card';
+      el.innerHTML = `
+        <div class="reel-video-wrap">
+          <span class="reel-video-badge">${v.tag}</span>
+          <video src="${v.src}" autoplay loop muted playsinline controls preload="metadata"></video>
+        </div>
+        <div class="reel-meta">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${v.title}</div>
+          <p class="reel-note">${v.note}</p>
+        </div>`;
+      reelsGrid.appendChild(el);
+    });
+  } else {
+    DATA.reels.slice(0, 2).forEach(r => {
+      const el = document.createElement('div');
+      el.className = 'reel-card';
+      el.innerHTML = `
+        <div class="reel-screen" style="background:${r.bg}">
+          <span class="reel-tag">${r.tag}</span>
+          <div class="reel-overlay"></div>
+        </div>
+        <div class="reel-meta">
+          <details>
+            <summary>Показать подпись и CTA</summary>
+            <div class="reel-cap"></div>
+          </details>
+        </div>`;
+      el.querySelector('.reel-overlay').textContent = r.overlay;
+      el.querySelector('.reel-cap').textContent = r.caption;
+      reelsGrid.appendChild(el);
+    });
+  }
+}
+document.querySelectorAll('[data-rl]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-rl]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderReels(btn.dataset.rl);
+  };
 });
+renderReels('video');
 
 const threadsGrid = document.getElementById('threadsGrid');
 function renderThreads(lang) {
