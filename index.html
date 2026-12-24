@@ -202,15 +202,70 @@
     .modal h4 { font-size: 18px; margin: 22px 0 8px; }
     .modal p { font-size: 15px; line-height: 1.65; margin: 0 0 12px; color: #262523; }
 
+
+    /* Manifesto / Anti-Slop Sales Block */
+    .manifesto-wrap {
+      background: var(--ink); color: #f6f4ee; border-radius: 22px;
+      padding: 36px 32px; box-shadow: var(--shadow);
+    }
+    .manifesto-kicker {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #f6c453;
+      border: 1px solid rgba(246, 196, 83, 0.35);
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .manifesto-wrap h2 {
+      color: #fff; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.12;
+      margin: 0 0 12px; max-width: 780px;
+    }
+    .manifesto-lead {
+      color: rgba(246, 244, 238, 0.78); font-size: 16px; line-height: 1.58;
+      max-width: 760px; margin: 0 0 26px;
+    }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 24px;
+    }
+    .pillar {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 20px;
+    }
+    .pillar-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #f6c453; margin-bottom: 8px;
+    }
+    .pillar h3 { font-size: 17px; color: #fff; margin: 0 0 8px; line-height: 1.25; }
+    .pillar p { font-size: 14px; color: rgba(246, 244, 238, 0.78); margin: 0; line-height: 1.52; }
+    .vs-table {
+      width: 100%; border-collapse: collapse; font-size: 13.5px;
+      background: rgba(255,255,255,0.03); border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .vs-table th, .vs-table td {
+      text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      vertical-align: top;
+    }
+    .vs-table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(246,244,238,0.6); }
+    .vs-table tr:last-child td { border-bottom: 0; }
+    .vs-bad { color: rgba(246,244,238,0.58); }
+    .vs-good { color: #fff; font-weight: 600; }
+    .manifesto-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 14px; color: rgba(246,244,238,0.85);
+    }
+
     footer { padding: 28px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
 
     @media (max-width: 880px) {
       .nav-links { display: none; }
-      .stats-grid, .reels-grid, .threads-grid, .articles-grid, .process-grid, .car-layout {
+      .stats-grid, .reels-grid, .threads-grid, .articles-grid, .process-grid, .car-layout, .pillars-grid {
         grid-template-columns: 1fr;
       }
       .hero { padding: 36px 0 32px; }
       .cta-box { padding: 26px 22px; }
+      .manifesto-wrap { padding: 24px 18px; }
+      .vs-table { font-size: 12.5px; }
     }
   </style>
 </head>
@@ -220,6 +275,7 @@
   <div class="wrap nav">
     <a class="brand" href="#"><span class="brand-dot"></span>Евгений Урман · Контент-завод</a>
     <nav class="nav-links">
+      <a href="#why">Почему это работает</a>
       <a href="#carousels">Карусели</a>
       <a href="#reels">Reels без камеры</a>
       <a href="#threads">Threads</a>
@@ -256,6 +312,71 @@
       </div>
     </div>
   </div>
+
+  <section id="why" style="border-top:0; padding-top: 12px;">
+    <div class="manifesto-wrap">
+      <span class="manifesto-kicker">Анти-слоп · Сила живого текста и человека в кадре</span>
+      <h2>Почему простые текстовые Reels и карусели сейчас бьют ИИ-аватары и дорогой продакшн</h2>
+      <p class="manifesto-lead">
+        Ленты в 2026 году переполнены «пластиковым» ИИ-слопом: одинаковыми нейроголовами, глянцевыми картинками и мёртвыми текстами «в современном мире…». Пользователи и алгоритмы научились пролистывать эту синтетику за доли секунды. Внимание и охваты забирает то, чего сейчас острее всего не хватает — <strong>живой человек в обычном кадре и сильный человеческий хук в тексте</strong>.
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-tag">01 · Пробивает баннерную слепоту</div>
+          <h3>Живой человек в кадре побеждает ИИ-слоп</h3>
+          <p>6–9 секунд обычного видео на телефон (прогулка, кофе, офис, продукт) без AI-двойника и «студийного глянца» выглядят как реальная жизнь, а не реклама. Зритель не свайпает рефлекторно — и читает то, что вы ему говорите.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-tag">02 · 80% охватов делает первая строка</div>
+          <h3>Сила — в человеческих хуках, а не в спецэффектах</h3>
+          <p>Алгоритму всё равно, сколько стоил монтаж. Охваты делает попадание в нерв: узнаваемый бытовой конфликт, живой диалог, честная боль или точный панчлайн. Пока человек дочитывает текст поверх короткого лупа, ролик прокручивается 1,5–2 раза — удержание улетает за 100%.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-tag">03 · Широкий охват без угадайки</div>
+          <h3>Сначала проверенные механики, потом выпуск</h3>
+          <p>Мы не пишем «из головы на удачу». Сначала снимаем срез реально выстреливших тем и хуков в нише, переводим их в живой человеческий слог без канцелярита и раскладываем 1 сильную мысль сразу в 3 формата: текстовый Reels, карусель и ветку в Threads.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-tag">04 · Стабильность вместо выгорания</div>
+          <h3>30 точных выходов в месяц вместо 3 «киношных»</h3>
+          <p>Сложный продакшн убивает регулярность: одна отменённая съёмка — и аккаунт замолкает на месяц. Банк немых живых подложек снимается за 15 минут раз в месяц, а дальше контент-завод выдаёт стабильный поток каждый день без нервов и срывов.</p>
+        </div>
+      </div>
+
+      <table class="vs-table">
+        <thead>
+          <tr>
+            <th>Подход</th>
+            <th>Как реагирует аудитория и алгоритм</th>
+            <th>Ресурсы и ритм</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="vs-bad"><strong>ИИ-слоп / нейроаватары</strong></td>
+            <td class="vs-bad">Считывается за секунду как спам, режется алгоритмом, убивает доверие к бренду.</td>
+            <td class="vs-bad">Дёшево, но пустые охваты и ноль тёплых заявок.</td>
+          </tr>
+          <tr>
+            <td class="vs-bad"><strong>Студийный продакшн</strong></td>
+            <td class="vs-bad">Красиво, но часто воспринимается как реклама; тяжело тестировать гипотезы.</td>
+            <td class="vs-bad">Долго, дорого, 3–4 ролика в месяц и постоянное выгорание спикера.</td>
+          </tr>
+          <tr>
+            <td class="vs-good"><strong>Живой кадр + сильный текстовый хук</strong></td>
+            <td class="vs-good">Высокий досмотр, сохранения, комменты и доверие к реальному человеку / бренду.</td>
+            <td class="vs-good">15–30 единиц в месяц по графику без студии и заучивания текста.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="manifesto-foot">
+        <span>Ниже — живые примеры: реальные видео-Reels, карусели, посты Threads и статьи с этого конвейера.</span>
+        <a class="btn-tg" href="https://t.me/Eugene_Urman" target="_blank" rel="noopener">Хочу тест на своей нише →</a>
+      </div>
+    </div>
+  </section>
 
   <section id="carousels">
     <div class="sec-head">
