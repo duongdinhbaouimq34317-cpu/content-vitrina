@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Контент-завод почти без камеры — Витрина работ · Евгений Урман</title>
+  <meta name="description" content="Системный выпуск каруселей, текстовых Reels без студийных съёмок, ежедневного Threads и статей для Дзен и блогов. RU / EN." />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-alt: #f0eee8;
+      --ink: #161615;
+      --muted: #5c5b57;
+      --border: #e4e1d8;
+      --tg: #229ED9;
+      --tg-hover: #1b8bc2;
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(20, 20, 18, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tg); display: inline-block; }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn-tg {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--tg); color: #fff; font-weight: 600; font-size: 14px;
+      padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+      white-space: nowrap;
+    }
+    .btn-tg:hover { background: var(--tg-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); color: var(--ink); font-weight: 600; font-size: 14px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: #bfbba9; }
+
+    .hero { padding: 64px 0 48px; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 18px; max-width: 820px; }
+    .hero-sub { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 700px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    .stat-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .stat-lbl { font-size: 13px; color: var(--muted); }
+
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.025em; margin: 0 0 6px; }
+    .sec-desc { color: var(--muted); font-size: 15px; margin: 0; max-width: 620px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all .15s ease;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .car-layout { display: grid; grid-template-columns: minmax(280px, 430px) 1fr; gap: 28px; align-items: start; }
+    .car-stage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+    .slide-frame {
+      position: relative; width: 100%; aspect-ratio: 4 / 5;
+      border-radius: 12px; overflow: hidden; background: #141413;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none; cursor: pointer;
+    }
+    .slide-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .html-slide {
+      width: 100%; height: 100%; padding: 34px 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .html-slide.light { background: linear-gradient(160deg, #fffdf8 0%, #f1ede2 100%); color: #161615; }
+    .html-slide.dark { background: linear-gradient(160deg, #191a1e 0%, #0e0f12 100%); color: #f6f4ee; }
+    .hs-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; }
+    .hs-h { font-size: clamp(22px, 3vw, 28px); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; margin: 14px 0; }
+    .html-slide.dark .hs-h { color: #f6c453; }
+    .hs-p { font-size: 16px; line-height: 1.48; opacity: 0.9; margin: 0; }
+    .hs-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; opacity: 0.55; padding-top: 14px; border-top: 1px solid currentColor;
+    }
+    .car-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 10px; }
+    .ctrl-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .ctrl-btn:hover { background: #e6e3da; }
+    .slide-counter { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .car-info { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      background: var(--surface-alt); color: var(--ink);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .car-title { font-size: 20px; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.015em; }
+    .car-caption { font-size: 14px; color: var(--muted); white-space: pre-line; max-height: 360px; overflow-y: auto; padding-right: 6px; }
+
+    .reels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .reel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+    .reel-screen { aspect-ratio: 9 / 13; padding: 20px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .reel-tag { align-self: flex-start; font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.14); backdrop-filter: blur(6px); padding: 5px 10px; border-radius: 999px; }
+    .reel-overlay {
+      background: rgba(10, 12, 16, 0.56); backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+      padding: 16px; font-size: 14px; line-height: 1.45; white-space: pre-line;
+      max-height: 78%; overflow-y: auto;
+    }
+    .reel-meta { padding: 14px 16px; }
+    .reel-meta details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .reel-meta details summary::after { content: "+"; font-size: 16px; color: var(--muted); }
+    .reel-meta details[open] summary::after { content: "−"; }
+    .reel-cap { font-size: 13px; color: var(--muted); margin-top: 10px; white-space: pre-line; }
+
+    .threads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .thread-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .th-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .th-user { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+    .th-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+    .th-body { font-size: 14px; line-height: 1.55; white-space: pre-line; color: var(--ink); }
+
+    .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .art-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .art-title { font-size: 17px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+    .art-lead { font-size: 14px; color: var(--muted); margin: 0; }
+    .art-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .art-chars { font-size: 12px; color: var(--muted); }
+
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+    .proc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .proc-num { font-size: 12px; font-weight: 700; color: var(--tg); margin-bottom: 8px; }
+    .proc-card h3 { font-size: 17px; margin: 0 0 8px; }
+    .proc-card p { font-size: 14px; color: var(--muted); margin: 0; }
+
+    .cta-box {
+      background: var(--ink); color: #fff; border-radius: 20px;
+      padding: 36px 32px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .cta-box h2 { color: #fff; margin: 0 0 8px; font-size: 26px; }
+    .cta-box p { color: rgba(255,255,255,0.75); margin: 0; max-width: 560px; font-size: 15px; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,15,14,0.6); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 18px; max-width: 740px; width: 100%;
+      max-height: 86vh; overflow-y: auto; padding: 30px; position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    }
+    .modal-close {
+      position: sticky; top: 0; float: right; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .modal h3 { font-size: 24px; line-height: 1.2; margin: 0 0 18px; padding-right: 90px; }
+    .modal h4 { font-size: 18px; margin: 22px 0 8px; }
+    .modal p { font-size: 15px; line-height: 1.65; margin: 0 0 12px; color: #262523; }
+
+    footer { padding: 28px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+      .stats-grid, .reels-grid, .threads-grid, .articles-grid, .process-grid, .car-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 36px 0 32px; }
+      .cta-box { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="brand-dot"></span>Евгений Урман · Контент-завод</a>
+    <nav class="nav-links">
+      <a href="#carousels">Карусели</a>
+      <a href="#reels">Reels без камеры</a>
+      <a href="#threads">Threads</a>
+      <a href="#articles">Статьи / Дзен</a>
+      <a href="#process">Как работаю</a>
+    </nav>
+    <a class="btn-tg" href="https://t.me/Eugene_Urman" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Instagram · Threads · Текстовые редакции · RU / EN</span>
+    <h1>Контент-завод почти без камеры</h1>
+    <p class="hero-sub">
+      Системный выпуск каруселей, текстовых Reels на готовых видеоподложках, ежедневного Threads и статей без «нейросетевых» штампов — по графику, без студийных съёмок и срывов дедлайнов.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-tg" href="https://t.me/Eugene_Urman" target="_blank" rel="noopener">Обсудить задачу · @Eugene_Urman</a>
+      <a class="btn-secondary" href="#carousels">Смотреть примеры ↓</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">15–30 единиц / мес</div>
+        <div class="stat-lbl">Стабильный выпуск пачками в график без авралов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">0 студийных съёмок</div>
+        <div class="stat-lbl">Работа на ваших архивах и коротких 5-сек. подложках</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">RU + EN продакшн</div>
+        <div class="stat-lbl">Действующие конвейеры под российский и западный рынок</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="carousels">
+    <div class="sec-head">
+      <div>
+        <h2>Карусели (Instagram)</h2>
+        <p class="sec-desc">2 демо-формата на русском под задачи РФ-брендов и 2 реальных продакшн-выпуска на английском (@urman_geen). Листайте прямо здесь.</p>
+      </div>
+    </div>
+    <div class="tabs" id="carTabs"></div>
+    <div class="car-layout">
+      <div class="car-stage">
+        <div class="slide-frame" id="slideFrame"></div>
+        <div class="car-controls">
+          <button class="ctrl-btn" id="prevSlide">← Назад</button>
+          <span class="slide-counter" id="slideCounter">1 / 8</span>
+          <button class="ctrl-btn" id="nextSlide">Дальше →</button>
+        </div>
+      </div>
+      <div class="car-info">
+        <span class="badge" id="carBadge"></span>
+        <h3 class="car-title" id="carTitle"></h3>
+        <div class="car-caption" id="carCaption"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reels">
+    <div class="sec-head">
+      <div>
+        <h2>Текстовые Reels (почти без камеры)</h2>
+        <p class="sec-desc">Сильный текстовый хук поверх 5–7 секунд фонового видео (B-roll) + структурированная подпись и CTA. Без постановки света и заучивания текста.</p>
+      </div>
+    </div>
+    <div class="reels-grid" id="reelsGrid"></div>
+  </section>
+
+  <section id="threads">
+    <div class="sec-head">
+      <div>
+        <h2>Посты для Threads</h2>
+        <p class="sec-desc">Короткие живые мысли и диалоги, которые цепляют ленту и переводят внимание в профиль. Примеры на русском и реальные выпуски на английском.</p>
+      </div>
+      <div class="tabs" style="margin:0;">
+        <button class="tab-btn active" data-th="ru">RU · 3 примера</button>
+        <button class="tab-btn" data-th="en">EN · Реальные посты</button>
+      </div>
+    </div>
+    <div class="threads-grid" id="threadsGrid"></div>
+  </section>
+
+  <section id="articles">
+    <div class="sec-head">
+      <div>
+        <h2>Статьи и текстовые редакции (Дзен / блоги)</h2>
+        <p class="sec-desc">Реальные выпуски с конвейера: живой человеческий слог, фактура, сильные заголовки и жёсткая вычистка канцелярита. Нажмите, чтобы прочитать целиком.</p>
+      </div>
+    </div>
+    <div class="articles-grid" id="articlesGrid"></div>
+  </section>
+
+  <section id="process">
+    <div class="sec-head">
+      <div>
+        <h2>Как устроен процесс</h2>
+        <p class="sec-desc">Без микроменеджмента: фиксируем формат и график один раз, дальше контент выходит стабильными пачками.</p>
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="proc-card">
+        <div class="proc-num">01 · АНАЛИЗ</div>
+        <h3>Снимаем рабочие темы ниши</h3>
+        <p>Смотрим, какие форматы и хуки уже собирают охваты у конкурентов и что реально спрашивают ваши клиенты.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">02 · ПРОИЗВОДСТВО</div>
+        <h3>Собираем пачками без воды</h3>
+        <p>Готовим карусели, текстовые Reels на ваших подложках, Threads и статьи. Чистим штампы и держим единый тон бренда.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">03 · РИТМ И МЕТРИКИ</div>
+        <h3>Сдача в срок и усиление</h3>
+        <p>Отдаём готовые файлы строго по графику, отслеживаем реакции и масштабируем форматы, которые дают лучший отклик.</p>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h2>Сделаю 1 тестовый материал под вашу нишу</h2>
+        <p>Напишите в Telegram — обсудим задачу, и я соберу тестовую единицу (карусель, текстовый Reels или статью) на вашей теме, чтобы свериться по стилю.</p>
+      </div>
+      <a class="btn-tg" style="padding:14px 24px;font-size:15px;" href="https://t.me/Eugene_Urman" target="_blank" rel="noopener">Написать @Eugene_Urman</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Евгений Урман · Контент-завод и текстовые редакции · <a href="https://t.me/Eugene_Urman" target="_blank" rel="noopener" style="text-decoration:underline;">@Eugene_Urman</a></div>
+</footer>
+
+<div class="modal-bg" id="artModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="closeModal">Закрыть ✕</button>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"ru_carousels": [{"id": "ru1", "badge": "RU · Демо-формат", "tab": "RU · Instagram без камеры", "title": "Почему 90% экспертов и брендов бросают Instagram через 3 недели", "theme": "light", "caption": "Главная причина мёртвого аккаунта — не отсутствие идей, а попытка снимать «кино» каждый день.\n\nКогда для одного ролика нужен свет, студия, петличка и 2 часа на заучивание текста, контент умирает на второй неделе.\n\nРабочая альтернатива — конвейер «почти без камеры»: архивные или 5-секундные фоновые видео + сильные текстовые хуки, карусели и ежедневный Threads. Стабильность в алгоритме всегда бьёт редкий «идеальный» ролик.", "slides": [{"kicker": "СИСТЕМА КОНТЕНТА · 01", "h": "Почему 90% брендов бросают Instagram через 3 недели", "p": "И как выпускать 30 единиц контента в месяц без студии, света и выгорания."}, {"kicker": "ОШИБКА №1 · 02", "h": "Ставка на «киношные» Reels", "p": "Собственник или эксперт ненавидит сниматься. Одна отменённая съёмка — и аккаунт замолкает на месяц."}, {"kicker": "КАК РАБОТАЕТ АЛГОРИТМ · 03", "h": "Регулярность бьёт продакшн", "p": "30 коротких попаданий в боль аудитории за месяц дают дешевле лида, чем 4 дорогих ролика со студийным светом."}, {"kicker": "РЕШЕНИЕ · 04", "h": "Формат «Instagram почти без камеры»", "p": "Карусели + ежедневный Threads + текстовые Reels на коротких фоновых видео (B-roll) из вашего архива."}, {"kicker": "ОТКУДА ВИДЕО · 05", "h": "15 минут раз в месяц — и всё", "p": "Достаточно нарезать старые сторис/вебинары или раз в месяц снять 10 немых проходок на телефон: кофе, ноутбук, продукт, офис."}, {"kicker": "ЧТО ДЕЛАЕТ КОНВЕЙЕР · 06", "h": "Смыслы, хуки и ритм — на нашей стороне", "p": "Анализ залетевших тем в нише → тексты без ИИ-штампов → рендер каруселей и сборка пачек строго в график."}, {"kicker": "РЕЗУЛЬТАТ · 07", "h": "Предсказуемый поток вместо авралов", "p": "Аккаунт живой каждый день, лиды приходят через кодовое слово или био, а вы не тратите выходные на съёмки."}, {"kicker": "ТЕСТОВЫЙ ШАГ · 08", "h": "Проверим на вашей нише?", "p": "Напишите в Telegram @Eugene_Urman — соберу 1 тестовую единицу под ваш продукт, чтобы свериться по стилю."}]}, {"id": "ru2", "badge": "RU · Демо для e-com / брендов", "tab": "RU · Контент-завод под продукт", "title": "Как один продукт превращается в 30 поводов для контента за вечер", "theme": "dark", "caption": "Частая жалоба брендов: «У нас всего 5–10 товаров, о чём писать каждый день?»\n\nОшибка — пытаться каждый раз рассказывать про состав и скидку. Аудитория читает не характеристики, а ситуации из своей жизни, ошибки выбора и честные сравнения.\n\nНа этом строится наш контент-завод: вытаскиваем рабочие боли из отзывов и конкурентов и раскладываем их по трём форматам — карусели, текстовые Reels и Threads.", "slides": [{"kicker": "КОНТЕНТ-ЗАВОД · 01", "h": "«О чём писать каждый день, если у нас один продукт?»", "p": "Схема, по которой мы собираем месячный план для брендов и онлайн-проектов."}, {"kicker": "ТУПИК · 02", "h": "Посты «купи со скидкой 15%» не работают", "p": "Их пролистывают за секунду. Охваты забирают тексты, в которых клиент узнаёт свою реальную проблему."}, {"kicker": "ИСТОЧНИК №1 · 03", "h": "Отзывы и вопросы в директе", "p": "Каждое сомнение покупателя («а подойдёт ли для...», «чем отличается от...») — готовая тема для карусели и Reels."}, {"kicker": "ИСТОЧНИК №2 · 04", "h": "Радар залетевших форматов", "p": "Мы не гадаем «зайдёт или нет» — сначала снимаем срез тем и хуков, которые уже собрали реакции в вашей нише."}, {"kicker": "УПАКОВКА · 05", "h": "1 смысл = 3 площадки", "p": "Сильная тема выходит одновременно как карусель в Instagram, короткий текстовый Reels на подложке и ветка в Threads."}, {"kicker": "КОНТРОЛЬ КАЧЕСТВА · 06", "h": "Ноль канцелярита и «воды»", "p": "Тексты проходят жёсткую редактуру: короткие фразы, конкретные цифры, естественный человеческий ритм."}, {"kicker": "СТАРТ · 07", "h": "Запустим пилот на вашей теме", "p": "Напишите @Eugene_Urman — покажу, как ваш продукт разложится в карусель и серию постов."}]}], "en_carousels": [{"id": "en1", "badge": "EN · Реальный кейс @urman_geen", "tab": "EN · Remote Work (11 слайдов)", "title": "My friend's company BANNED remote work", "slides": ["assets/car1/slide-01.jpg", "assets/car1/slide-02.jpg", "assets/car1/slide-03.jpg", "assets/car1/slide-04.jpg", "assets/car1/slide-05.jpg", "assets/car1/slide-06.jpg", "assets/car1/slide-07.jpg", "assets/car1/slide-08.jpg", "assets/car1/slide-09.jpg", "assets/car1/slide-10.jpg", "assets/car1/slide-11.jpg"], "caption": "My friend's company BANNED remote work. He deleted Teams and work email from his phone. He kept all the work applications on his work computer, where the company had just decided work was supposed to happen.\n\nMy friend's company banned remote work by email. Management insisted everyone had to come into the office because being physically together would fix communication, culture, and whatever other problems they wanted to blame on people sitting at home\n\nMy friend didn't send a furious reply. He came to work. Then he deleted Teams and his company email from his personal phone. He kept all the work applications on his work computer, where the company had just decided work was supposed to happen\n\nThe experiment started one evening when his boss needed something. A Teams message went unanswered. An email sat there too. The boss called, annoyed that he couldn't reach someone who'd always seemed available before\n\nThe next morning came the interrogation. Why weren't you responding? My friend said, \"I'm in the office every workday, just like the new policy says. Everything you need is on my work computer.\" The boss complained that it used to be easier to get hold of him. It had also been easier to work from home, my friend pointed out\n\nNo one had hacked a server. He hadn't deleted company files or vanished in the middle of a shift. He'd stopped giving a company round-the-clock access to the device he bought for his own life\n\nManagement wanted to decide where people were allowed to work during the day while quietly keeping the old privilege of interrupting them at night. It wasn't especially pleased when those two ideas met in the same sentence\n\nThe new office policy worked perfectly. Employees came to the office. What the boss hadn't expected was losing the free branch he'd been running from their personal phones every d*mn night\n\n...\n\nI wrote the e-book “How to Stand Up to Your Boss Without Getting Burned.” Tonight, learn:\n\n- how to ask when it’s due\n- how to ask in writing\n- what reply to save\n\nAnd stop guessing whether you’re supposed to reply tonight\n\nGrab the e-book at the link in my bio\n\n#RemoteWork #WFH #Boss"}, {"id": "en2", "badge": "EN · Реальный кейс @urman_geen", "tab": "EN · Empty Box (11 слайдов)", "title": "The empty box story — viral narrative carousel", "slides": ["assets/car2/slide-01.jpg", "assets/car2/slide-02.jpg", "assets/car2/slide-03.jpg", "assets/car2/slide-04.jpg", "assets/car2/slide-05.jpg", "assets/car2/slide-06.jpg", "assets/car2/slide-07.jpg", "assets/car2/slide-08.jpg", "assets/car2/slide-09.jpg", "assets/car2/slide-10.jpg", "assets/car2/slide-11.jpg"], "caption": "As a little kid I once gave my mom an empty box for Christmas. But it wasn’t really empty. I literally sat there for 30 minutes before wrapping it. My mom was shocked when she opened an empty box.\n\nKids picking out presents haven't learned that gifts are supposed to come with price tags yet. Thank goodness. Otherwise they'd start buying one another the same stuff grown-ups buy, except with their allowance\n\nA child blowing kisses into a cardboard box for half an hour is genuinely busy. There have to be enough kisses in there to last Mom a while. Then the lid has to go on and the whole thing has to get wrapped in time for Christmas. As far as that kid is concerned, there's something in the box Mom can use whenever they're apart\n\nTry explaining any of that to a teenager. They've got their own problems now, and it's embarrassing enough when Mom kisses them in front of their friends. Remembering the box makes them want to disappear through the floor\n\nMeanwhile, a mother might go through the things her children made by hand. A drawing where somebody's arms grow out of their head. A card with a misspelled \"I love you.\" None of those things can be ordered from a store anymore. The kid has long since learned to draw properly, spell correctly and pick out respectable presents\n\nThe part of the kiss box that gets me is the instructions. The child wasn't just trying to make Mom happy when she untied the ribbon. They'd already thought ahead to a day when they wouldn't be around and she might feel sad\n\nGrown-ups spend years learning to say things like that out loud to the people they love. A little kid managed it with half an hour and an empty box\n\n...\n\nI wrote the e-book “How to Stand Up to Your Boss Without Getting Burned.” Tonight, you’ll learn:\n\n- how to ask which task comes first when both are due today\n- how to show what’s already on your plate and ask which deadline can move\n- how to save your boss’s answer and the new deadline\n\nAnd know what to tackle instead of guessing alone\n\nGrab the e-book at the link in my bio\n\n#Christmas #GiftGiving #Parenting"}], "reels": [{"tag": "RU · Личный бренд · B-roll 7 сек", "bg": "linear-gradient(155deg, #1b2432 0%, #0f141d 60%, #1d2d3a 100%)", "overlay": "Собственник: «Нам нужен Instagram, но я ненавижу сниматься на камеру».\n\nЯ: «Тогда не снимайтесь. Дайте 10 коротких видео без звука из архива — кофе, ноутбук, офис».\n\nЧерез 30 дней: 15 текстовых Reels, 8 каруселей и 30 постов в Threads вышли строго по графику.", "caption": "Большинство экспертов бросают соцсети не из-за нехватки тем, а потому что съёмка с текстом на камеру высасывает полдня.\n\nФормат текстовых Reels на коротких фоновых подложках решает это полностью: зритель читает сильный диалог или инсайт прямо поверх видео, пока алгоритм докручивает досмотры.\n\nCTA: Напишите «СИСТЕМА» в директ — скину схему контент-завода на месяц."}, {"tag": "RU · E-com / Продукт · B-roll 6 сек", "bg": "linear-gradient(155deg, #2b1f1c 0%, #161110 60%, #2d231c 100%)", "overlay": "3 причины, почему ваш SMM стоит 100 000 ₽ в месяц, а заявок нет:\n\n1. Посты пишутся «про нас», а не про боль клиента.\n2. Хук в первой строке не останавливает скролл.\n3. Выходят 2 поста в неделю — алгоритм вас просто не видит.", "caption": "Когда бюджет уходит на «красивую ленту», а не на системный охват, соцсети превращаются в витрину, куда никто не заходит.\n\nМы пересобираем выпуск в понятный конвейер: берём рабочие триггеры из ниши, чистим тексты от воды и держим ежедневный ритм в Instagram и Threads.\n\nCTA: Хотите разобрать ваш аккаунт? Ссылка на Telegram в шапке."}, {"tag": "EN · Реальный кейс instacodez (R261226101)", "bg": "linear-gradient(155deg, #171d24 0%, #0d1015 60%, #1e242e 100%)", "overlay": "HR: \"We're letting you go effective immediately.\"\nMe: \"Okay.\"\nHR: \"No questions?\"\nMe: \"None. Send the paperwork to my personal email.\"\nHR: \"I'll need your laptop and badge right now.\"\nI handed both over without wiping a single folder.\nThree days later, my phone rang at 7:15 AM.\nIt was my old Director.\nDirector: \"Hey, quick question. What's the password to the Q4 vendor portal?\"\nMe: \"I don't work there anymore.\"\nDirector: \"I know, just do me a solid.\"\nMe: \"My consulting rate is $250 an hour.\"", "caption": "\"Just do me a solid\" three days after cutting someone loose without notice is peak corporate amnesia\n\nCompanies love \"effective immediately\" right up until they realize the person they just escorted out was the only one keeping the wheels on. Notice how clean this exit was - no yelling, no begging, not a single wiped folder. Just calm acceptance of the exact terms the company set\n\n\"Effective immediately\" cuts both ways. The minute you take the laptop and kill the badge, the relationship is over. That includes passwords, institutional memory, and 7:15 AM favors\n\nWhat always shocks bad managers is seeing their own business-only tone mirrored back at them. Firing you out of nowhere is \"just business\". Quoting $250 an hour to bail out their nonexistent handoff plan is suddenly treated like pettiness\n\nIf leadership didn't build a transition plan before pulling the trigger, that's their bill to pay, not an ex-employee's charity shift\n\nWould you have quoted $250 an hour, or sent that 7:15 AM call straight to voicemail?"}], "threads_ru": [{"handle": "@eugene_urman", "tag": "Личный бренд / Контент", "body": "Самый дорогой миф в Instagram: «нужно снять 10 идеальных роликов со светом, чтобы пошли заявки».\n\nНа практике выигрывает не тот, у кого красивее петличка, а тот, кто выходит каждый день с точным попаданием в боль клиента. 30 простых текстовых форматов в месяц почти всегда бьют 3 «киношных»."}, {"handle": "@eugene_urman", "tag": "Редактура / Тексты", "body": "Как за 2 секунды отличить текст, который писали «для галочки»?\n\nВ первом абзаце обязательно будет «В современном мире...» или «Каждый из нас сталкивался...». Хороший текст начинается с факта, цифры или конфликта — без разгона."}, {"handle": "@eugene_urman", "tag": "Контент-завод", "body": "Собственники часто ищут в штат одного человека, который одновременно: придумывает идеи, снимает видео, монтирует, рисует карусели, пишет тексты и отвечает в директе.\n\nЧерез месяц такой сотрудник выгорает. Гораздо дешевле и стабильнее разделить роли: смыслы и потоковый выпуск отдать на системный конвейер, а съёмку свести к 15 минутам подложек раз в месяц."}], "threads_en": [{"id": "R261226104", "headline": "The fact that we collectively agreed to replace physical buttons in cars with giant touchscreens while simultaneously telling everyone to stop looking at screens while driving is fascinating.\n\nOne reply:\nWe absolutely did NOT collectively agree to this. The manufacturers collectively agreed to inflict it on us because it creates new revenue streams selling our data, selling us subscriptions, selling us cars we can't repair ourselves, and selling us updates, and on and on. None of us wanted this.", "cta": "I write about everyday corporate shortcuts disguised as upgrades. More about me is in my profile.", "account": "@urman_geen"}, {"id": "R261226103", "headline": "I'd love for DoorDash to explain the difference between a delivery fee and a service fee when the service I'm requesting is literally DELIVERY.\n\nOne reply:\nWhile we are on the subject, can someone explain how a $19.95 order comes out to $79 on these apps???", "cta": "I write about everyday hidden fees and quiet corporate nonsense. More about me is in my profile.", "account": "@urman_geen"}, {"id": "R261226102", "headline": "Apparently, a bride ordered a cake without mentioning it was for her wedding.\nThe baker made the cake, charged her agreed-upon price and got paid.\nThen she saw the wedding pictures on Instagram and demanded an additional $750 because it was a WEDDING cake.\nSame cake. Same ingredients. Same labor. Suddenly, $750 more.\nThe bride refuses to pay.\nI'm Team Bride. What about you?", "cta": "I write about everyday boundary tests and sudden rule changes. More about me is in my profile.", "account": "@urman_geen"}], "articles": [{"title": "Охранник ждал 10 тысяч зарплаты, а получил 1,8 миллиона. Работодатель потребовал деньги назад", "chars": 5667, "lead": "За октябрь охранник отработал 10,64 смены. При расчёте зарплаты в компьютер ввели 1064 — забыли запятую. Ошибку обнаружили через две недели, и работодатель потребовал вернуть 1 804 309 рублей. Охранник отказался ознакоми…", "html": "<p>За октябрь охранник отработал 10,64 смены. При расчёте зарплаты в компьютер ввели 1064 — забыли запятую. Ошибку обнаружили через две недели, и работодатель потребовал вернуть 1 804 309 рублей. Охранник отказался ознакомиться с уведомлением. Дело дошло до Верховного суда. Главный спор разгорелся вокруг одной запятой: считается ли её отсутствие счётной ошибкой?</p>\n<p>В Тольятти осенью 2023 года старшему охраннику начислили за месяц 20 948 рублей 67 копеек. За 234 часа работы, с доплатой за ночные часы и премией.</p>\n<p>Аванс мужчина уже получил. Налог тоже удержали. Оставалось перечислить ему 10 570 рублей 98 копеек.</p>\n<p>Но 3 ноября на счёт поступило 1 814 880 рублей 35 копеек.</p>\n<h4>Ошибку обнаружили в бухгалтерии</h4>\n<p>Главный бухгалтер проверяла начисления налогов за октябрь. В ведомости на выплату зарплаты одному человеку оказалась сумма, которую охранник за этот месяц не заработал.</p>\n<p>17 ноября специалисту по зарплате пришлось объяснять директору, откуда взялись такие деньги. Стоимость смены для расчёта составляла 1968 рублей 86 копеек. А количество смен, которое программа умножала на эту сумму, увеличилось в сто раз.</p>\n<p>Программа заново рассчитала зарплату, вычла налог и уже выданный аванс. Ошиблись не при отправке денег на карту. Ошибка была в самом расчёте.</p>\n<p>В тот же день работодатель уведомил охранника и попросил вернуть 1 804 309 рублей 37 копеек.</p>\n<p>Согласно акту, который сотрудники организации составили 23 ноября, охранник подтвердил, что деньги поступили. Но ознакомиться с уведомлением под подпись и вернуть их отказался.</p>\n<p>6 декабря мужчина уволился по собственному желанию. А в январе 2024 года бывший работодатель обратился в суд.</p>\n<p>Представитель охранника иск не признал.</p>\n<h4>Охранник проиграл два суда, а потом выиграл</h4>\n<p>В феврале районный суд решил, что переплата возникла из-за счётной ошибки. И постановил взыскать её с бывшего работника.</p>\n<p>К миллиону восьмистам тысячам прибавились расходы на проезд и проживание представителя работодателя, а также госпошлина. Всего по решению суда набралось 1 830 161 рубль 17 копеек.</p>\n<p>Охранник подал жалобу. Его довод был в том, что ошибка работодателя — техническая, а не счётная.</p>\n<p>Апелляционный суд с этим не согласился. Решение устояло. Но в ноябре 2024 года кассационный суд поддержал именно этот довод охранника. Оба предыдущих судебных акта отменили, дело отправили на новое рассмотрение.</p>\n<p>10 апреля 2025 года районный суд уже отказал работодателю во взыскании.</p>\n<p>Количество отработанных смен не изменилось. Сумма, поступившая на счёт охранника, тоже. Изменилась юридическая оценка одной пропущенной запятой.</p>\n<p>Почему от неё зависели почти два миллиона?</p>\n<h4>Зарплату нельзя забрать назад только потому, что ошибся работодатель</h4>\n<p>Представьте: вам начислили премию, перечислили её вместе с зарплатой, а спустя месяц в бухгалтерии обнаружили, что неверно применили правила премирования.</p>\n<p>Вправе ли работодатель на этом основании потребовать деньги обратно?</p>\n<p>По общему правилу — нет. Статья 137 Трудового кодекса защищает зарплату от таких взысканий. Исключения: счётная ошибка, неправомерные действия работника, установленные судом, и случаи, когда орган по рассмотрению трудовых споров признал вину работника в невыполнении норм труда или простое.</p>\n<p>Статья 1109 Гражданского кодекса тоже предусматривает защиту зарплаты и других средств к существованию. Она действует при отсутствии недобросовестности получателя и счётной ошибки.</p>\n<p>Бухгалтер правильно рассчитал зарплату, но ошибочно отправил один и тот же платёж дважды. Расчёт зарплаты верный. Ошибка случилась при перечислении.</p>\n<p>А теперь другой случай: вместо десяти смен в расчёт ввели тысячу. Перечислить деньги могли без всяких технических сбоев. Только сумма уже рассчитана неправильно.</p>\n<p>В обоих случаях ошибся работодатель. Но в первом ошибка произошла при выплате, а во втором нарушилась сама арифметика расчёта. Двойной перевод сам по себе счётной ошибкой не считается.</p>\n<h4>Что в итоге решил Верховный суд</h4>\n<p>18 августа 2025 года Верховный суд рассмотрел дело № 46-КГ25-8-К6. Судьи обратили внимание: кассация назвала ошибку технической, но не объяснила, чем в данном деле она отличается от счётной.</p>\n<p>Ведь величина, которую неправильно ввели в программу, была не номером ведомости и не номером счёта. Это было количество отработанных смен. От него непосредственно зависело, сколько человеку начислят.</p>\n<p>Верховный суд признал правильным вывод первых двух инстанций: пропущенная запятая привела к ошибочному математическому расчёту, а значит, в этом случае имела место именно счётная ошибка.</p>\n<p>Суд также отметил обстоятельства, которые кассация оставила без внимания: охранник отказался ознакомиться с уведомлением о возврате денег, а затем уволился.</p>\n<p>Кассационное определение отменили. Вместе с ним отменили и решение районного суда, отказавшего работодателю после пересмотра. Первоначальное решение о взыскании и апелляционное определение оставили в силе.</p>\n<p>В марте 2026 года Верховный суд включил этот случай в обзор судебной практики. Имеет значение не просто факт ошибки при работе с компьютером, а то, исказила ли она сам арифметический расчёт зарплаты.</p>\n<p>Если возникла такая переплата, важно выяснить, откуда взялась лишняя сумма: из табеля и расчёта зарплаты или уже при перечислении правильно начисленных денег.</p>\n<p>Взыскание через суд и самостоятельное удержание из следующих выплат — разные вещи. Для удержания по причине счётной ошибки закон предусматривает отдельные условия, включая срок принятия решения и отсутствие спора работника об основаниях и размере удержания.</p>\n<p>Вернул ли охранник деньги после решения Верховного суда, из опубликованных материалов неизвестно.</p>\n<p>Но цена одной пропущенной запятой по восстановленному судебному решению известна до копейки: 1 830 161 рубль 17 копеек.</p>"}, {"title": "Медсестра пришла в ВТБ разблокировать онлайн-банк, а на её имя уже был оформлен кредит на 1,09 миллиона", "chars": 5584, "lead": "В день оформления кредита медсестра находилась на суточном дежурстве в госпитале. Это подтверждали справка работодателя и табель. В тот же день со счёта перечислили 274 572 рубля за страховку. Женщина утверждала, что кре…", "html": "<p>В день оформления кредита медсестра находилась на суточном дежурстве в госпитале. Это подтверждали справка работодателя и табель. В тот же день со счёта перечислили 274 572 рубля за страховку. Женщина утверждала, что кредит не брала, а в отделении подписала лишь заявление о разблокировке. Банк ссылался на подтверждение операций паролями. Спор дошёл до Верховного суда.</p>\n<p>События произошли в Москве в сентябре 2022 года. Медсестра работала в военном госпитале. С 10 по 11 сентября у неё было круглосуточное дежурство.</p>\n<p>А 10 сентября от её имени оформили договор потребительского кредита. ВТБ зачислил на ранее открытый счёт женщины 1 089 572 рубля.</p>\n<h4>Сначала звонок, потом поход в отделение</h4>\n<p>Обстоятельства того дня медсестра изложила в жалобе, которую 17 сентября направила руководителю банковского отделения в Крылатском.</p>\n<p>По её словам, 10 сентября во время дежурства позвонил человек, представившийся сотрудником банка. Он сообщил, что доступ к личному кабинету заблокирован из-за утечки данных. Чтобы разблокировать его, необходимо лично прийти в отделение.</p>\n<p>12 сентября женщина пришла в банк.</p>\n<p>Как она впоследствии утверждала, сотрудница дала ей на подпись заявление для разблокировки. О кредитном договоре, по версии медсестры, речи не шло.</p>\n<p>Но в банковской выписке уже были операции, которые трудно было принять за обычную разблокировку.</p>\n<p>В день дежурства перечислили 274 572 рубля за страховой продукт. А 12 сентября со счёта прошли три перевода в адрес одной коммерческой организации.</p>\n<p>В назначении платежей стояло внесение торговой выручки.</p>\n<p>Медсестра настаивала: кредитный договор она не подписывала, полученными деньгами не распоряжалась и сообщений для подтверждения перечислений не получала.</p>\n<p>Было возбуждено уголовное дело в отношении неустановленного лица. Сам по себе этот факт ещё не означал, что кредитный договор автоматически перестал действовать. За признанием договора недействительным женщина обратилась в гражданский суд.</p>\n<h4>Первый суд поддержал медсестру</h4>\n<p>В октябре 2023 года Кунцевский районный суд Москвы удовлетворил её требование о недействительности кредитного договора.</p>\n<p>Суд учёл, насколько упрощённо в данном случае был оформлен кредит. Для подписания электронных документов использовался код. При этом деньги, формально поступившие на счёт предполагаемого заёмщика, были направлены третьему лицу.</p>\n<p>Само по себе зачисление суммы на банковский счёт, рассуждал суд, ещё не доказывает, что заёмщик действительно получил возможность распорядиться кредитом по собственной воле.</p>\n<p>ВТБ обжаловал решение.</p>\n<p>В октябре 2024 года Московский городской суд встал на сторону банка. Согласно выводам апелляции, медсестра приняла поступившее ей предложение о кредите, а операции подтвердила одноразовыми паролями.</p>\n<p>Суд счёл, что банк установил волю клиента и выполнил необходимые действия для его идентификации. В феврале 2025 года кассация согласилась с этим решением.</p>\n<p>По банковским данным получалось, что все необходимые подтверждения есть. Но почему тогда в суде лежали табель дежурств и жалоба женщины с совершенно другим описанием событий?</p>\n<h4>Три перевода с необычным назначением</h4>\n<p>9 сентября 2025 года спор рассмотрел Верховный суд.</p>\n<p>Он обратил внимание на доводы медсестры, которым апелляция не дала надлежащей оценки.</p>\n<p>В анкете на получение кредита, по словам женщины, были указаны неверные сведения о её месте работы, рабочем телефоне и ежемесячном доходе.</p>\n<p>Кроме того, она оспаривала характер операций по счёту. За короткий промежуток времени неизвестной ей организации направили три перевода свыше 300 тысяч рублей каждый. И все с назначением, связанным с торговой выручкой.</p>\n<p>Это существенно отличалось от обычного вопроса о том, был ли введён правильный пароль.</p>\n<p>Верховный суд напомнил, что для заключения договора стороны должны согласовать существенные условия. Подтверждение электронного документа — один из способов оформления согласия, но суду необходимо выяснить обстоятельства, при которых оно было получено.</p>\n<p>В материалах дела, по оценке Верховного суда, кредит оказался оформлен с помощью кода из сообщения без надлежащего доведения до потребителя общих условий договора и согласования индивидуальных условий.</p>\n<p>Банк ссылался на электронные подтверждения. Однако этого оказалось недостаточно для вывода о том, что именно медсестра захотела получить кредит и распорядиться деньгами указанным способом.</p>\n<h4>Что требовалось проверить у банка</h4>\n<p>На момент событий уже существовали правила, по которым при переводах с признаками отсутствия согласия клиента банк должен был принимать предусмотренные законом меры.</p>\n<p>Среди таких признаков Банк России называл операции, нехарактерные для конкретного клиента: по сумме, получателю, времени или частоте.</p>\n<p>Поэтому Верховный суд потребовал оценить не только действия женщины, но и осмотрительность банка как профессионального участника этих отношений. Апелляция такой оценки не дала.</p>\n<p>Здесь важно не перепутать два вывода. Верховный суд не объявлял любой договор, подписанный с помощью СМС-кода, недействительным. Он указал, что при обстоятельствах именно этого дела нельзя было ограничиться проверкой формальных подтверждений и оставить остальные доводы без оценки.</p>\n<p>Решения апелляции и кассации отменили. Спор направили на новое апелляционное рассмотрение.</p>\n<p>Это ещё не окончательное списание кредита. Как завершился новый процесс, из рассмотренного определения неизвестно.</p>\n<p>Но прежний вывод о том, что введённых паролей достаточно для отказа медсестре в её требованиях, Верховный суд не поддержал. Теперь суду предстояло установить то, с чего вообще начинается кредитный договор: было ли у человека действительное согласие взять эти деньги.</p>"}, {"title": "Проезд по платной трассе обошёлся в 250 рублей, а встреча с кабаном — в 520 тысяч. Три суда отказали водителю", "chars": 5644, "lead": "В материалах о ДТП указали, что водитель не выбрал безопасную скорость. Однако в суде он требовал возместить ущерб не от самого животного, а от организаций, обслуживавших платную дорогу М-4. У него был подтверждённый пла…", "html": "<p>В материалах о ДТП указали, что водитель не выбрал безопасную скорость. Однако в суде он требовал возместить ущерб не от самого животного, а от организаций, обслуживавших платную дорогу М-4. У него был подтверждённый платёж за проезд. До компании, управлявшей самой трассой, разбирательство поначалу даже не дошло. Верховному суду пришлось разбираться, за какую именно услугу водитель отдал деньги.</p>\n<p>10 декабря 2021 года владелец Ford Focus ехал по трассе М-4 в сторону Ростова. На пункте взимания платы он заплатил 250 рублей, а на 580-м километре столкнулся с выбежавшим на дорогу кабаном.</p>\n<p>Пострадала машина. Люди в происшествии не пострадали.</p>\n<p>Ущерб оценили в 520 600 рублей — с учётом рыночной стоимости автомобиля и стоимости его годных остатков.</p>\n<p>То есть речь шла не о небольшой царапине, которую можно устранить в ближайшем сервисе.</p>\n<h4>У кого водитель купил услугу за 250 рублей</h4>\n<p>С требованием о возмещении ущерба мужчина обратился к двум компаниям: «Объединённые системы сбора платы» и «Мостотрест-Сервис».</p>\n<p>Почему к ним?</p>\n<p>Платную трассу М-4 передали в доверительное управление государственной компании «Российские автомобильные дороги». Она заключила операторское соглашение с «Объединёнными системами сбора платы». По этому соглашению подрядчик занимался в том числе содержанием дороги.</p>\n<p>А тот, в свою очередь, заключил договор с «Мостотрест-Сервисом». Ему поручили работы по содержанию участков трассы.</p>\n<p>В договоре с субподрядчиком была предусмотрена ответственность перед третьими лицами за последствия ДТП, возникших из-за ненадлежащего исполнения его обязательств, за исключением обстоятельств непреодолимой силы.</p>\n<p>Позиция водителя была такой: он заплатил за проезд, но получил услугу ненадлежащего качества. Если организации, отвечающие за содержание дороги, не выполнили свои обязанности, ущерб должен возмещать не он сам.</p>\n<h4>Суд решил, что водитель должен был выбрать другую скорость</h4>\n<p>В ходе разбирательства назначили автотехническую экспертизу.</p>\n<p>Эксперт не смог установить скорость движения автомобиля. Нельзя было определить и точное место столкновения относительно ширины дороги и её протяжённости.</p>\n<p>При исходных данных, сообщённых самим водителем, эксперт пришёл к выводу, что предотвратить столкновение торможением тот не успевал. Но достоверность исходных данных эксперт не оценивал.</p>\n<p>Первый суд, тем не менее, отказал в иске. Он исходил из того, что водитель выбрал скорость без учёта дорожной обстановки. А причинная связь между ущербом и ненадлежащим исполнением дорожниками своих обязанностей, по мнению суда, не доказана.</p>\n<p>В декабре 2022 года мужчина проиграл дело. В июне 2023-го проиграл апелляцию.</p>\n<p>Апелляционный суд дополнительно указал, что сам по себе выход животного на дорогу ещё не свидетельствует о вине обслуживающих организаций. По мнению суда, контроль за перемещениями животных не входил в обязанности ответчиков.</p>\n<p>В ноябре 2023 года кассация оставила эти решения в силе.</p>\n<p>Три судебные инстанции. И ни одна не удовлетворила требование водителя.</p>\n<h4>Платная дорога — не просто место происшествия</h4>\n<p>22 октября 2024 года дело № 14-КГ24-15-К1 рассмотрел Верховный суд.</p>\n<p>Суд обратил внимание на то, как нижестоящие инстанции определили предмет спора.</p>\n<p>Водитель не просил отменить вывод сотрудника ГИБДД о скорости. Он требовал возместить ущерб, который, по его мнению, возник из-за недостатков оплаченной услуги.</p>\n<p>Когда человек платит организации за проезд для личных нужд, необходимо выяснить, какие обязательства возникают перед ним как перед потребителем.</p>\n<p>Верховный суд перечислил вопросы, на которые прежние судебные решения не дали ответа. Что обязаны были сделать организации, обслуживавшие дорогу? Выполнили ли они эти обязанности? Мог ли кабан оказаться на проезжей части даже при надлежащем содержании трассы?</p>\n<p>И самое существенное: нельзя было возлагать на водителя обязанность доказывать вину организаций так, как это сделали нижестоящие суды. При рассмотрении требования о возмещении вреда отсутствие собственной вины должны доказывать лица, к которым предъявлено требование. Необходимые обстоятельства качества услуги также следовало оценивать с учётом законодательства о защите потребителей.</p>\n<p>Кроме того, на стадии подготовки дела суд не привлёк к участию государственную компанию «Российские автомобильные дороги», осуществлявшую полномочия владельца трассы.</p>\n<p>Получается, спор о платной дороге несколько раз рассмотрели без организации, которая управляла самой дорогой.</p>\n<p>Верховный суд отменил все три судебных акта и вернул дело на новое рассмотрение в первую инстанцию.</p>\n<h4>Чем закончился спор после пересмотра</h4>\n<p>О последующих решениях рассказал Т—Ж в публикации от 8 апреля 2026 года. По данным издания, при новом рассмотрении с дорожных организаций и «Автодора» постановили взыскать 520 600 рублей ущерба и дополнительные суммы: расходы на экспертизу и эвакуатор, компенсацию морального вреда и штраф.</p>\n<p>В общей сложности 635 250 рублей.</p>\n<p>Апелляция затем изменила решение в части ответчиков: всю присуждённую сумму, по сведениям издания, должен был выплатить «Автодор», а не несколько организаций солидарно.</p>\n<p>Важно: сам Верховный суд этой суммы водителю не присуждал. Он потребовал правильно рассмотреть дело. Получены ли деньги фактически, из доступных материалов не следует.</p>\n<p>Этот случай не означает, что любое ДТП с животным на платной дороге автоматически оплачивает её владелец. Обстоятельства столкновения, содержание дороги, обязанности исполнителя и связь с ущербом всё равно должны быть установлены.</p>\n<p>Но именно платёж в 250 рублей означал, что водитель был не просто участником дорожного происшествия. Он был ещё и потребителем услуги. И эти отношения нельзя было оставить за пределами судебного разбирательства.</p>"}]};
+
+const allCarousels = [
+  ...DATA.ru_carousels.map(c => ({ ...c, kind: 'html' })),
+  ...DATA.en_carousels.map(c => ({ ...c, kind: 'img' }))
+];
+let curCar = 0, curSlide = 0;
+const carTabs = document.getElementById('carTabs');
+const slideFrame = document.getElementById('slideFrame');
+const slideCounter = document.getElementById('slideCounter');
+const carBadge = document.getElementById('carBadge');
+const carTitle = document.getElementById('carTitle');
+const carCaption = document.getElementById('carCaption');
+
+function renderCarousel() {
+  const c = allCarousels[curCar];
+  const total = c.slides.length;
+  if (curSlide >= total) curSlide = 0;
+  if (curSlide < 0) curSlide = total - 1;
+  carBadge.textContent = c.badge;
+  carTitle.textContent = c.title;
+  carCaption.textContent = c.caption;
+  slideCounter.textContent = `${curSlide + 1} / ${total}`;
+
+  if (c.kind === 'img') {
+    slideFrame.innerHTML = `<img src="${c.slides[curSlide]}" alt="Слайд ${curSlide + 1}" loading="lazy" />`;
+  } else {
+    const s = c.slides[curSlide];
+    slideFrame.innerHTML = `
+      <div class="html-slide ${c.theme}">
+        <div class="hs-kicker">${s.kicker}</div>
+        <div>
+          <div class="hs-h">${s.h}</div>
+          <p class="hs-p">${s.p}</p>
+        </div>
+        <div class="hs-foot">
+          <span>@Eugene_Urman</span>
+          <span>${curSlide + 1} / ${total} →</span>
+        </div>
+      </div>`;
+  }
+  [...carTabs.children].forEach((b, i) => b.classList.toggle('active', i === curCar));
+}
+
+allCarousels.forEach((c, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+  btn.textContent = c.tab;
+  btn.onclick = () => { curCar = i; curSlide = 0; renderCarousel(); };
+  carTabs.appendChild(btn);
+});
+document.getElementById('prevSlide').onclick = () => { curSlide--; renderCarousel(); };
+document.getElementById('nextSlide').onclick = () => { curSlide++; renderCarousel(); };
+slideFrame.onclick = () => { curSlide++; renderCarousel(); };
+renderCarousel();
+
+const reelsGrid = document.getElementById('reelsGrid');
+DATA.reels.forEach(r => {
+  const el = document.createElement('div');
+  el.className = 'reel-card';
+  el.innerHTML = `
+    <div class="reel-screen" style="background:${r.bg}">
+      <span class="reel-tag">${r.tag}</span>
+      <div class="reel-overlay"></div>
+    </div>
+    <div class="reel-meta">
+      <details>
+        <summary>Показать подпись и CTA</summary>
+        <div class="reel-cap"></div>
+      </details>
+    </div>`;
+  el.querySelector('.reel-overlay').textContent = r.overlay;
+  el.querySelector('.reel-cap').textContent = r.caption;
+  reelsGrid.appendChild(el);
+});
+
+const threadsGrid = document.getElementById('threadsGrid');
+function renderThreads(lang) {
+  threadsGrid.innerHTML = '';
+  const list = lang === 'ru'
+    ? DATA.threads_ru.map(t => ({ handle: t.handle, tag: t.tag, body: t.body }))
+    : DATA.threads_en.map(t => ({ handle: t.account || '@urman_geen', tag: 'EN · GATE_PASS', body: t.headline }));
+  list.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'thread-card';
+    card.innerHTML = `
+      <div class="th-head">
+        <div class="th-user"><span class="th-avatar">EU</span><span>${t.handle}</span></div>
+        <span class="badge" style="margin:0;">${t.tag}</span>
+      </div>
+      <div class="th-body"></div>`;
+    card.querySelector('.th-body').textContent = t.body;
+    threadsGrid.appendChild(card);
+  });
+}
+document.querySelectorAll('[data-th]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-th]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderThreads(btn.dataset.th);
+  };
+});
+renderThreads('ru');
+
+const articlesGrid = document.getElementById('articlesGrid');
+const artModal = document.getElementById('artModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+
+DATA.articles.forEach(a => {
+  const card = document.createElement('div');
+  card.className = 'art-card';
+  card.innerHTML = `
+    <div>
+      <span class="badge">Дзен / Редактура · RU</span>
+      <h3 class="art-title"></h3>
+      <p class="art-lead"></p>
+    </div>
+    <div class="art-foot">
+      <span class="art-chars">${Math.round(a.chars / 100) / 10} тыс. знаков</span>
+      <button class="ctrl-btn">Читать целиком →</button>
+    </div>`;
+  card.querySelector('.art-title').textContent = a.title;
+  card.querySelector('.art-lead').textContent = a.lead;
+  card.querySelector('button').onclick = () => {
+    modalTitle.textContent = a.title;
+    modalBody.innerHTML = a.html;
+    artModal.classList.add('open');
+  };
+  articlesGrid.appendChild(card);
+});
+document.getElementById('closeModal').onclick = () => artModal.classList.remove('open');
+artModal.onclick = (e) => { if (e.target === artModal) artModal.classList.remove('open'); };
+</script>
+</body>
+</html>
